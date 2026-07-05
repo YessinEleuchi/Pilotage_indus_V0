@@ -1,0 +1,1 @@
+ALTER TABLE public.amdec ADD COLUMN IF NOT EXISTS date_cloture DATE;

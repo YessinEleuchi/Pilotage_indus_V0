@@ -1,0 +1,2 @@
+ALTER TABLE public.amdec ALTER COLUMN machine_id DROP NOT NULL;
+ALTER TABLE public.amdec ALTER COLUMN ligne_id DROP NOT NULL;

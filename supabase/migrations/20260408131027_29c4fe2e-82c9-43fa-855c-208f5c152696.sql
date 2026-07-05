@@ -1,0 +1,1 @@
+ALTER TABLE public.lignes ADD COLUMN IF NOT EXISTS localisation text DEFAULT NULL;

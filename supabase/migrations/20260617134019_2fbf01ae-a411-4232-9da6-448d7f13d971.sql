@@ -1,0 +1,2 @@
+ALTER TABLE public.productions ADD COLUMN IF NOT EXISTS responsable_id uuid REFERENCES public.hr_employees(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS idx_productions_responsable_date ON public.productions(responsable_id, date);

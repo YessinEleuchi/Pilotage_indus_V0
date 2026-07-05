@@ -1,0 +1,1 @@
+ALTER TABLE public.machines ADD COLUMN IF NOT EXISTS indice_machine text DEFAULT NULL;

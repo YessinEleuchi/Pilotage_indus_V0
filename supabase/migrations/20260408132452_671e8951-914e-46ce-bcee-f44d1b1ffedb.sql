@@ -1,0 +1,1 @@
+ALTER TABLE public.lignes ADD COLUMN IF NOT EXISTS nb_tetes_remplissage integer NOT NULL DEFAULT 1;

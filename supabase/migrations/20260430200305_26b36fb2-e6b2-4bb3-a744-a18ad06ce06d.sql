@@ -1,0 +1,1 @@
+ALTER TABLE public.nc ALTER COLUMN machine_id DROP NOT NULL;

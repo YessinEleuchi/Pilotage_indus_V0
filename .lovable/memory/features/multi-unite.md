@@ -1,0 +1,33 @@
+---
+name: Architecture multi-unité
+description: Deux portails séparés Détergents (rouge) et Soufflage (bleu) avec auth, filtrage par colonne unite sur toutes les tables
+type: feature
+---
+- Deux unités : "detergents" (rouge, /) et "soufflage" (bleu, /soufflage)
+- Auth email/password avec table profiles (user_id, unite)
+- Trigger auto-création profil au signup avec unite depuis raw_user_meta_data
+- Colonne `unite` ajoutée sur les 25+ tables de données
+- AuthContext : signIn vérifie l'unité, signUp stocke l'unité
+- UniteContext : fournit labels dynamiques (Ligne/Machine selon unité)
+- ProtectedRoute : redirige vers /choix si non connecté
+- AppSidebar : navigation dynamique, bleu pour Soufflage, rouge pour Détergents
+- hrStore.fetchAll(unite) : filtre toutes les données RH par unité
+- App.tsx : DetergentsRoutes appelle fetchAll('detergents'), SoufflageRoutes appelle fetchAll('soufflage')
+- Soufflage a son propre module RH (Cartographie, Employés, Fiches, Évaluation, Matrice, Dashboard, IA)
+- Soufflage n'a pas : CQ Remplissage, CQ Conditionnement, page Lignes, Direction
+- Soufflage : pas de concept "Ligne", tout est centré sur "Machine"
+  - Machines : champs cadence_nominale, heures_ouverture_jour, responsable_id, indice_machine
+  - Cadence théorique journalière = cadence_nominale × heures_ouverture_jour (calculée)
+  - Responsable machine : tiré de hr_employees unite=soufflage
+  - Produits : liés aux machines via produits_machines (pas produits_lignes)
+  - NC : déclaration et historique filtrent par machine (pas ligne)
+  - Arrêts : déclaration et historique liés directement à la machine
+  - Saisie production : sélection machine, auto-affichage responsable + produits associés
+  - TRS : calculé par machine et par date
+    - Performance = Qté produite / Cadence théorique journalière
+  - Dashboard TRS : filtrage par machine, graphiques par machine
+- Détergents : garde le flux Ligne → Machine classique
+- Interfaces PARTAGÉES entre les deux modules :
+  - Fournisseurs : base unique, pas de filtre unite
+  - Maintenance préventive : base partagée, mais formulaire machine-centric pour Soufflage
+- Séparation stricte pour tout le reste : aucune donnée ne traverse d'un module à l'autre

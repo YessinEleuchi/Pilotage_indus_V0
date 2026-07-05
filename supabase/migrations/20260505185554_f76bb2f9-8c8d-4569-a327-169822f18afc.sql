@@ -1,0 +1,2 @@
+DELETE FROM public.nc_causes_5m WHERE nc_id IN (SELECT id FROM public.nc WHERE unite='soufflage' AND (production_id IS NULL OR production_id IN (SELECT id FROM public.productions WHERE equipe_id IS NULL)));
+DELETE FROM public.nc WHERE unite='soufflage' AND (production_id IS NULL OR production_id IN (SELECT id FROM public.productions WHERE equipe_id IS NULL));

@@ -1,0 +1,1 @@
+ALTER TABLE public.hr_posts ADD COLUMN IF NOT EXISTS activites_competences jsonb DEFAULT '{}'::jsonb;

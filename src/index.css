@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 96%;
+    --foreground: 220 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    --primary: 0 72% 51%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 220 15% 30%;
+
+    --muted: 220 14% 90%;
+    --muted-foreground: 220 10% 45%;
+
+    --accent: 0 72% 51%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 0%;
+    --info: 210 60% 45%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 0 72% 51%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 72% 46%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 72% 46%;
+    --sidebar-accent: 0 72% 40%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 72% 42%;
+    --sidebar-ring: 0 0% 100%;
+
+  --surface: 220 14% 94%;
+    --surface-elevated: 0 0% 100%;
+  }
+
+  .theme-soufflage {
+    --primary: 220 60% 20%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 220 60% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 220 60% 20%;
+    --sidebar-background: 220 60% 18%;
+    --sidebar-accent: 220 60% 14%;
+    --sidebar-border: 220 60% 16%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 15% 92%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 220 15% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 220 15% 92%;
+
+    --primary: 0 72% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 15% 88%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 0 72% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 0%;
+    --info: 210 65% 55%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 0 72% 55%;
+
+    --sidebar-background: 220 25% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 72% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 22% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 22% 16%;
+    --sidebar-ring: 0 72% 55%;
+
+    --surface: 220 18% 10%;
+    --surface-elevated: 220 18% 14%;
+  }
+
+  .dark.theme-soufflage,
+  .dark .theme-soufflage {
+    --primary: 220 70% 60%;
+    --accent: 220 70% 60%;
+    --ring: 220 70% 60%;
+    --sidebar-background: 220 40% 10%;
+    --sidebar-accent: 220 40% 16%;
+    --sidebar-border: 220 40% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-serif antialiased;
+    font-family: 'Playfair Display', 'Times New Roman', Times, serif;
+  }
+}
+
+@layer utilities {
+  .label-text {
+    @apply uppercase text-[10px] font-medium tracking-widest text-muted-foreground;
+  }
+  .card-surface {
+    @apply bg-card border border-border rounded-xl shadow-sm;
+  }
+  .fade-in {
+    animation: fadeIn 150ms ease-out;
+  }
+  .slide-up {
+    animation: slideUp 200ms ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Level colors */
+.level-1 { color: hsl(0, 84%, 50%); }
+.level-2 { color: hsl(25, 95%, 48%); }
+.level-3 { color: hsl(210, 60%, 45%); }
+.level-4 { color: hsl(152, 60%, 36%); }
+.level-5 { color: hsl(280, 60%, 50%); }
+
+.level-bg-1 { background-color: hsl(0, 84%, 50% / 0.1); color: hsl(0, 84%, 50%); }
+.level-bg-2 { background-color: hsl(25, 95%, 48% / 0.1); color: hsl(25, 95%, 48%); }
+.level-bg-3 { background-color: hsl(210, 60%, 45% / 0.1); color: hsl(210, 60%, 45%); }
+.level-bg-4 { background-color: hsl(152, 60%, 36% / 0.1); color: hsl(152, 60%, 36%); }
+.level-bg-5 { background-color: hsl(280, 60%, 50% / 0.1); color: hsl(280, 60%, 50%); }
+
+/* Hide number input spinners (Chrome/Safari/Firefox) */
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+}

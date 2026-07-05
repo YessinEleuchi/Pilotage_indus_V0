@@ -1,0 +1,1 @@
+ALTER TABLE public.formations_soufflage ALTER COLUMN organisme DROP NOT NULL;

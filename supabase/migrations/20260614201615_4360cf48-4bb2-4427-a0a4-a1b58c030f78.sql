@@ -1,0 +1,1 @@
+DELETE FROM public.postes p WHERE p.ligne_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.lignes l WHERE l.id = p.ligne_id);

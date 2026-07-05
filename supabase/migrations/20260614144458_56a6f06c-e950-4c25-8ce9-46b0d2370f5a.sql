@@ -1,0 +1,1 @@
+ALTER TABLE public.arrets ALTER COLUMN machine_id DROP NOT NULL;
