@@ -109,17 +109,16 @@ export default function EvaluationPage() {
     const procName = (proc?.name || '').toLowerCase();
     const postName = (post.name || '').toLowerCase();
     const postLevel = ((post as any)?.level || '').toLowerCase();
+    const excluded = ['responsable', 'chef', 'cadre', 'directeur', 'manager', 'superviseur', 'coordinateur', 'assistant'];
+    if (excluded.some(k => postName.includes(k) || postLevel.includes(k))) return false;
     return procName.includes('production') && (
-      postName.includes('ouvrier') || postName.includes('opérateur') || postName.includes('operateur') ||
-      postLevel.includes('ouvrier') || postLevel.includes('opérateur') || postLevel.includes('operateur')
+      postName.includes('ouvrier') || postName.includes('opérateur') || postName.includes('operateur')
     );
   };
 
   const filteredEmployees = useMemo(() => {
-    let emps = employees;
-    if (isDetergents) emps = emps.filter(e => isOuvrierProdEmp(e.id));
-    return emps;
-  }, [employees, isDetergents, posts, processes]);
+    return employees.filter(e => isOuvrierProdEmp(e.id));
+  }, [employees, posts, processes]);
 
 
   const [evalScores, setEvalScores] = useState<Record<string, 1|2|3|4|5>>({});
@@ -256,53 +255,28 @@ export default function EvaluationPage() {
               </div>
 
               {postComps.length > 0 && (
-                <table className="w-full">
-                  <thead>
-                     <tr className="border-b border-border/50">
-                       <th className="label-text text-left py-2 px-2">Compétence</th>
-                      <th className="label-text text-left py-2 px-2">Requis</th>
-                      <th className="label-text text-left py-2 px-2">Réel</th>
-                      <th className="label-text text-left py-2 px-2">Niveau</th>
-                      <th className="label-text text-left py-2 px-2">Écart</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {postComps.map(comp => {
-                      const score = ev?.scores[comp.id];
-                      const gap = score ? score - comp.requiredLevel : null;
-                      return (
-                        <tr key={comp.id} className="border-b border-border/30">
-                          <td className="py-2 px-2 text-sm">{comp.name}</td>
-                          <td className="py-2 px-2"><LevelSquares level={comp.requiredLevel} /></td>
-                          <td className="py-2 px-2">
-                            {score ? <LevelSquares level={score} colorByLevel /> : <span className="text-xs text-muted-foreground">—</span>}
-                          </td>
-                          <td className="py-2 px-2">
-                            {score ? (
-                              <Tooltip>
-                                <TooltipTrigger>
-                                  <Badge variant={score >= 4 ? 'success' : score >= 3 ? 'info' : score >= 2 ? 'warning' : 'danger'}>
-                                    {LEVEL_LABELS[score].label}
-                                  </Badge>
-                                </TooltipTrigger>
-                                <TooltipContent side="top" className="max-w-xs">
-                                  <p className="text-xs">{LEVEL_LABELS[score].description}</p>
-                                </TooltipContent>
-                              </Tooltip>
-                            ) : <span className="text-xs text-muted-foreground">—</span>}
-                          </td>
-                          <td className="py-2 px-2">
-                            {gap !== null ? (
-                              <span className={cn("text-xs font-medium", gap > 0 ? 'text-success' : gap < 0 ? 'text-destructive' : 'text-muted-foreground')}>
-                                {gap > 0 ? '+' : ''}{gap}
-                              </span>
-                            ) : <span className="text-xs text-muted-foreground">—</span>}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                <ul className="divide-y divide-border/40">
+                  {postComps.map(comp => {
+                    const score = ev?.scores[comp.id];
+                    return (
+                      <li key={comp.id} className="flex items-center justify-between py-2.5 px-1">
+                        <span className="text-sm text-foreground">{comp.name}</span>
+                        {score ? (
+                          <div className="flex items-center gap-3">
+                            <div className="flex text-amber-400 text-base leading-none tracking-tight">
+                              {[1, 2, 3, 4, 5].map(i => (
+                                <span key={i}>{i <= score ? '★' : '☆'}</span>
+                              ))}
+                            </div>
+                            <span className="text-sm font-semibold text-foreground w-3 text-right">{score}</span>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">Non évalué</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
 
               {isDetergents && (() => {
