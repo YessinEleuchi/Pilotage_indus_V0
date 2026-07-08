@@ -1222,19 +1222,19 @@ export default function SaisieProduction() {
                   const totalQte = histFiltered.reduce((s, p) => s + (p.qte_produite || 0), 0);
                   return (
                     <div className="px-4 py-3 flex items-center gap-3 flex-wrap" style={{ borderBottom: '1px solid #E5E7EB', backgroundColor: '#F9FAFB' }}>
-                      <span style={{ fontSize: '13px', color: '#374151', fontWeight: 600 }}>{histFiltered.length} saisie{histFiltered.length > 1 ? 's' : ''}</span>
-                      <span style={{ fontSize: '13px', color: '#374151' }}>Total produit&nbsp;: <strong>{totalQte.toLocaleString()}</strong></span>
-                      <span style={{ fontSize: '13px', color: '#B91C1C' }}>Total NC&nbsp;: <strong>{totalNc.toLocaleString()}</strong></span>
+                      <span style={{ fontSize: '14px', color: '#374151', fontWeight: 600 }}>{histFiltered.length} saisie{histFiltered.length > 1 ? 's' : ''}</span>
+                      <span style={{ fontSize: '14px', color: '#374151' }}>Total produit&nbsp;: <strong>{totalQte.toLocaleString()}</strong></span>
+                      <span style={{ fontSize: '14px', color: '#B91C1C' }}>Total NC&nbsp;: <strong>{totalNc.toLocaleString()}</strong></span>
                     </div>
                   );
                 })()}
                 <CardContent className="p-0">
                   <div className="overflow-x-auto">
-                    <table className="w-full" style={{ fontFamily: "'Times New Roman', Times, serif", fontSize: '12px', borderCollapse: 'collapse', backgroundColor: '#FFFFFF' }}>
+                    <table className="w-full" style={{ fontFamily: "'Times New Roman', Times, serif", fontSize: '14px', borderCollapse: 'collapse', backgroundColor: '#FFFFFF' }}>
                       <thead>
                         <tr style={{ backgroundColor: '#F3F4F6', height: '40px', borderBottom: '1px solid #E5E7EB' }}>
                           {['Date', 'Équipe', 'Machine', 'Ouvrier de production', 'Responsable de saisie', 'Produit', 'Heures travaillées', 'Qté', 'NC', 'Dispo%', 'Perf%', 'Qualité%', 'TRS%', 'Actions'].map(h => (
-                            <th key={h} style={{ color: '#374151', fontWeight: 700, fontSize: '12px', padding: '0 12px', textAlign: 'left', fontFamily: "'Times New Roman', Times, serif" }}>{h}</th>
+                            <th key={h} style={{ color: '#374151', fontWeight: 700, fontSize: '14px', padding: '0 12px', textAlign: 'left', fontFamily: "'Times New Roman', Times, serif" }}>{h}</th>
                           ))}
                         </tr>
                       </thead>
@@ -1244,7 +1244,7 @@ export default function SaisieProduction() {
                             <td colSpan={14} className="text-center py-16">
                               <div className="flex flex-col items-center gap-2" style={{ color: '#9CA3AF' }}>
                                 <ClipboardCheck className="h-10 w-10 opacity-30" />
-                                <p style={{ fontSize: '12px', fontFamily: "'Times New Roman', Times, serif" }}>Aucune donnée pour cette période</p>
+                                <p style={{ fontSize: '14px', fontFamily: "'Times New Roman', Times, serif" }}>Aucune donnée pour cette période</p>
                               </div>
                             </td>
                           </tr>
@@ -1269,7 +1269,7 @@ export default function SaisieProduction() {
                           const prodTheoLive = ((machine?.cadence_nominale || 0) / 60) * planMin;
                           const perfLive = prodTheoLive > 0 ? (p.qte_produite / prodTheoLive) * 100 : 0;
                           const trsVal = (dispoLive * Math.min(perfLive, 100) * qualLive) / 10000;
-                          const cellBase: React.CSSProperties = { padding: '10px 12px', color: '#111827', fontSize: '12px', fontFamily: "'Times New Roman', Times, serif", fontWeight: 400 };
+                          const cellBase: React.CSSProperties = { padding: '10px 12px', color: '#111827', fontSize: '14px', fontFamily: "'Times New Roman', Times, serif", fontWeight: 400 };
 
                           return (
                             <tr key={p.id} style={{ backgroundColor: idx % 2 === 0 ? '#FFFFFF' : '#F9FAFB', borderBottom: '1px solid #F1F5F9' }}>
@@ -1289,7 +1289,7 @@ export default function SaisieProduction() {
                               <td style={{ ...cellBase, textAlign: 'center' }}>
                                 <div className="flex items-center justify-center gap-1">
                                   <button
-                                    style={{ backgroundColor: '#FFFFFF', color: '#374151', fontSize: '12px', padding: '4px 10px', borderRadius: '4px', border: '1px solid #D1D5DB', cursor: 'pointer', fontFamily: "'Times New Roman', Times, serif" }}
+                                    style={{ backgroundColor: '#FFFFFF', color: '#374151', fontSize: '14px', padding: '4px 10px', borderRadius: '4px', border: '1px solid #D1D5DB', cursor: 'pointer', fontFamily: "'Times New Roman', Times, serif" }}
                                     onClick={() => openNcDialog(p)}
                                   >
                                     + NC
